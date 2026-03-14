@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Own Personal Dashboard Built By Tushar Kukreja</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo" id="logo">
+          <div class="logo-icon">TK</div>
+          <div class="logo-text">
+            <span class="logo-title">Your Own Board</span>
+            <a href="https://tushar-kukreja-personal-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer"
+              style="text-decoration: none;">
+              <span class="logo-sub" style="
+    cursor: pointer;
+    color: #6366f1;
+    font-weight: 500;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: transparent;
+  " onmouseover="this.style.color='#4f46e5'; this.style.textDecorationColor='#4f46e5';"
+                onmouseout="this.style.color='#6366f1'; this.style.textDecorationColor='transparent';">
+                By Tushar Kukreja
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="header-buttons">
+          <button type="button" class="icon-btn" id="theme-btn" title="Toggle theme">🌙</button>
+          <button type="button" class="icon-btn" id="collapse-btn" title="Collapse">☰</button>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <input type="text" class="search-input" id="search-input" placeholder="Search..." />
+      </div>
+
+      <div class="sidebar-body">
+        <!-- Items -->
+        <div class="sidebar-section">
+          <div class="section-label">Items</div>
+          <div class="tools-list" id="tools-list">
+            <button type="button" class="tool-btn active" data-tool="bookmarks">
+              <span class="tool-icon">🔖</span>
+              <span class="tool-name">Bookmarks</span>
+              <span class="tool-count" id="bookmarks-count">0</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="notes">
+              <span class="tool-icon">📝</span>
+              <span class="tool-name">Notes</span>
+              <span class="tool-count" id="notes-count">0</span>
+            </button>
+            <button type="button" class="tool-btn" data-tool="tasks">
+              <span class="tool-icon">✅</span>
+              <span class="tool-name">Tasks</span>
+              <span class="tool-count" id="tasks-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Secret Notes -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <span>🔐 Secret</span>
+            <button type="button" class="icon-btn" id="secret-toggle-btn">🔒 Locked</button>
+          </div>
+          <div id="secret-notes-container" hidden>
+            <div class="tools-list">
+              <button type="button" class="tool-btn secret-tool-btn">
+                <span class="tool-icon">📝</span>
+                <span class="tool-label">Secret Notes</span>
+                <span class="tool-badge" id="secret-notes-count">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Utilities -->
+        <div class="sidebar-section">
+          <div class="section-label">Utilities</div>
+          <div class="tools-list" id="utilities-list">
+            <button type="button" class="tool-btn utility-btn" data-utility="list-converter">
+              <span class="tool-icon">📋</span>
+              <span class="tool-name">List Converter</span>
+            </button>
+            <button type="button" class="tool-btn utility-btn" data-utility="formatter">
+              <span class="tool-icon">✨</span>
+              <span class="tool-name">Formatter</span>
+            </button>
+            <button type="button" class="tool-btn utility-btn" data-utility="comparator">
+              <span class="tool-icon">🔀</span>
+              <span class="tool-name">Comparator</span>
+            </button>
+            <button type="button" class="tool-btn utility-btn" data-utility="sql-cheatsheet">
+              <span class="tool-icon">🗃️</span>
+              <span class="tool-name">SQL Cheatsheet</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Spaces -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <span class="section-label">Spaces</span>
+            <button type="button" class="small-btn" id="new-space-btn">+ New</button>
+          </div>
+          <div class="spaces-list" id="spaces-list"></div>
+        </div>
+
+        <!-- Activity -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <span class="section-label">Activity</span>
+            <button type="button" class="small-btn" id="clear-activity-btn">Clear</button>
+          </div>
+          <div class="activity-list" id="activity-list"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="footer-btn" id="export-btn">📤 Export</button>
+        <button type="button" class="footer-btn" id="import-btn">📥 Import</button>
+        <input type="file" id="import-input" accept=".json" hidden />
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu" id="mobile-menu-btn">☰</button>
+          <h1 class="page-title" id="page-title">My Dashboard</h1>
+          <button type="button" class="kebab-btn" id="space-options-btn">⋮</button>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="action-btn secondary" id="quick-url-btn">🔗 Quick URL</button>
+          <button type="button" class="action-btn secondary" id="new-page-btn">+ Page</button>
+          <button type="button" class="action-btn primary" id="new-box-btn">+ Box</button>
+        </div>
+      </header>
+
+      <nav class="tabs-bar">
+        <div class="tabs-list" id="tabs-list"></div>
+        <button type="button" class="kebab-btn" id="page-options-btn">⋮</button>
+      </nav>
+
+      <div class="filters-bar">
+        <div class="chips-list" id="chips-list"></div>
+        <div class="view-controls">
+          <div class="view-switcher">
+            <button type="button" class="view-btn active" data-view="grid">Grid</button>
+            <button type="button" class="view-btn" data-view="list">List</button>
+          </div>
+          <div class="columns-switcher">
+            <label class="columns-label">Columns:</label>
+            <button type="button" class="columns-btn active" data-columns="auto">Auto</button>
+            <button type="button" class="columns-btn" data-columns="1">1</button>
+            <button type="button" class="columns-btn" data-columns="2">2</button>
+            <button type="button" class="columns-btn" data-columns="3">3</button>
+            <button type="button" class="columns-btn" data-columns="4">4</button>
+            <button type="button" class="columns-btn" data-columns="5">5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-area" id="content-area">
+        <div class="boxes-container" id="boxes-container"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">📦</div>
+          <h3>No boxes yet</h3>
+          <p>Create a box to start organizing</p>
+          <button type="button" class="action-btn primary" id="empty-new-box-btn">+ Create Box</button>
+        </div>
+      </div>
+
+      <!-- UTILITY PANEL (replaces main content when active) -->
+      <div class="utility-panel" id="utility-panel" hidden>
+        <div class="utility-header">
+          <div>
+            <h2 class="utility-title" id="utility-title">Utility</h2>
+            <p class="utility-sub" id="utility-sub"></p>
+          </div>
+          <button type="button" class="action-btn secondary" id="utility-close-btn">✕ Close</button>
+        </div>
+        <div class="utility-body" id="utility-body"></div>
+      </div>
+    </main>
+
+    <!-- DRAWER -->
+    <aside class="drawer" id="drawer" hidden>
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">Items</h2>
+          <p class="drawer-sub" id="drawer-sub">All items</p>
+        </div>
+        <button type="button" class="icon-btn" id="drawer-close-btn">✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal-overlay" id="modal-overlay"></div>
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="modal-title">Modal</h2>
+            <p class="modal-sub" id="modal-sub"></p>
+          </div>
+          <button type="button" class="icon-btn" id="modal-close-btn">✕</button>
+        </div>
+        <form class="modal-form" id="modal-form"></form>
+      </div>
+    </div>
+
+    <!-- CONTEXT MENU -->
+    <div class="context-menu" id="context-menu" hidden></div>
+
+    <!-- QUICK VIEW -->
+    <div class="quick-view" id="quick-view" hidden>
+      <div class="quick-view-overlay" id="quick-view-overlay"></div>
+      <div class="quick-view-box">
+        <div class="quick-view-header">
+          <h3 class="quick-view-title" id="quick-view-title">Title</h3>
+          <button type="button" class="icon-btn" id="quick-view-close-btn">✕</button>
+        </div>
+        <div class="quick-view-body" id="quick-view-body"></div>
+        <div class="quick-view-footer" id="quick-view-footer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
